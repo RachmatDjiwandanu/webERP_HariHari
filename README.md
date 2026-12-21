@@ -5,7 +5,7 @@ Sistem **WebERP Swalayan Hari Hari** (PT Karya Ritel Mandiri) berbasis **Modular
 ## Tech Stack
 
 - **Backend (`backend/`)**: Laravel 13 (PHP 8.5), Laravel Sanctum (autentikasi token & RBAC)
-- **Frontend (`frontend/`)**: React 19 (Vite 8), React Router, Axios
+- **Frontend (`frontend/`)**: React 19 + TypeScript (Vite 8), React Router, Axios
 - **Database**: MySQL (`db_hari_hari`)
 
 ## Struktur Proyek
