@@ -1,0 +1,95 @@
+{
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.associations": {
+    "*.blade.php": "blade"
+  },
+  "files.exclude": {
+    "**/storage/framework/cache/data": true,
+    "**/storage/framework/sessions": true,
+    "**/storage/framework/testing": true,
+    "**/storage/framework/views": true,
+    "**/storage/logs/*.log": true,
+    "**/.phpunit.cache": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/vendor": true,
+    "**/storage/framework": true,
+    "**/storage/logs": true,
+    "**/public/build": true,
+    "**/dist": true,
+    "**/package-lock.json": true,
+    "**/composer.lock": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/vendor/**": true,
+    "**/storage/framework/**": true,
+    "**/storage/logs/**": true,
+    "**/public/build/**": true,
+    "**/dist/**": true
+  },
+  "emmet.includeLanguages": {
+    "blade": "html"
+  },
+  "php.validate.enable": false,
+  "prettier.requireConfig": true,
+  "[php]": {
+    "editor.defaultFormatter": "open-southeners.laravel-pint",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4
+  },
+  "[blade]": {
+    "editor.tabSize": 4
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "sqltools.connections": [
+    {
+      "name": "Hari Hari (Local MySQL)",
+      "driver": "MySQL",
+      "server": "127.0.0.1",
+      "port": 3306,
+      "database": "db_hari_hari",
+      "username": "root",
+      "password": "",
+      "mysqlOptions": {
+        "authProtocol": "default"
+      },
+      "previewLimit": 50
+    }
+  ]
+}

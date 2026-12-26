@@ -1,11 +1,17 @@
-import './App.css'
+import { BrowserRouter } from 'react-router-dom'
+import { ToastProvider } from './components/ui/Toast'
+import { AuthProvider } from './features/auth/AuthProvider'
+import { AppRoutes } from './routes/AppRoutes'
 
 function App() {
   return (
-    <main style={{ padding: '2rem', fontFamily: 'system-ui, sans-serif' }}>
-      <h1>WebERP — Swalayan Hari Hari</h1>
-      <p>Frontend React + TypeScript siap dikembangkan.</p>
-    </main>
+    <AuthProvider>
+      <ToastProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </ToastProvider>
+    </AuthProvider>
   )
 }
 

@@ -2,7 +2,12 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +24,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        RateLimiter::for('login', function (Request $request): Limit {
+            $loginInput = $request->input('login', '');
+            $login = Str::lower(trim(is_string($loginInput) ? $loginInput : ''));
+
+            return Limit::perMinute(5)
+                ->by(Str::transliterate($login.'|'.$request->ip()))
+                ->response(function (Request $request, array $headers): JsonResponse {
+                    return response()->json([
+                        'message' => 'Terlalu banyak percobaan. Silakan coba lagi dalam beberapa saat.',
+                    ], 429, $headers);
+                });
+        });
     }
 }

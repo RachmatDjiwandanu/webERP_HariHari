@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    "laravel.vscode-laravel",
+    "onecentlin.laravel-blade",
+    "open-southeners.laravel-pint",
+    "mikestead.dotenv",
+    "bradlc.vscode-tailwindcss",
+    "oxc.oxc-vscode",
+    "esbenp.prettier-vscode",
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+    "usernamehw.errorlens",
+    "humao.rest-client",
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-mysql",
+    "editorconfig.editorconfig",
+    "github.vscode-pull-request-github",
+    "xdebug.php-debug"
+  ]
+}

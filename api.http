@@ -1,0 +1,25 @@
+@baseUrl = http://127.0.0.1:8000/api/v1
+
+### Health check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### (Contoh, aktif setelah modul Auth dibuat di Fase 1)
+# @login = admin@harihari.test
+# @password = password
+#
+# ### Login
+# POST {{baseUrl}}/auth/login
+# Content-Type: application/json
+# Accept: application/json
+#
+# {
+#   "login": "{{login}}",
+#   "password": "{{password}}"
+# }
+#
+# ### Profil user (butuh token dari respons login)
+# @token = isi-token-di-sini
+# GET {{baseUrl}}/auth/me
+# Authorization: Bearer {{token}}
+# Accept: application/json

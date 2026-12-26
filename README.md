@@ -41,6 +41,19 @@ ERP_HariHari/
 ### 1. Persiapan Database
 Pastikan MySQL aktif (misalnya melalui Laragon) dan buat database bernama `db_hari_hari`.
 
+Jika memakai MariaDB portable (tanpa installer/admin), jalankan helper berikut dari root repo:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/db-start.ps1
+powershell -ExecutionPolicy Bypass -File scripts/db-stop.ps1
+```
+Lokasi instalasi dibaca dari environment variable `MARIADB_HOME` (default `E:\Tools\mariadb`). Di VS Code, keduanya tersedia lewat **Terminal → Run Task** (`Database: Start` / `Database: Stop`), dan task `Dev: Database + Backend + Frontend` menjalankan semuanya sekaligus.
+
+Skema acuan database tersimpan di `backend/database/db_hari_hari.sql` (13 tabel: 12 tabel inti + `roles`). Untuk mengimpor ulang dari file tersebut (**menghapus seluruh data** di `db_hari_hari`):
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/db-import.ps1
+```
+Di VS Code tersedia lewat task `Database: Import SQL`.
+
 ### 2. Backend (`backend/`)
 ```powershell
 cd backend
