@@ -1,25 +1,81 @@
 @baseUrl = http://127.0.0.1:8000/api/v1
+@login = admin@harihari.test
+@password = password
 
 ### Health check
 GET {{baseUrl}}/health
 Accept: application/json
 
-### (Contoh, aktif setelah modul Auth dibuat di Fase 1)
-# @login = admin@harihari.test
-# @password = password
-#
-# ### Login
-# POST {{baseUrl}}/auth/login
-# Content-Type: application/json
-# Accept: application/json
-#
-# {
-#   "login": "{{login}}",
-#   "password": "{{password}}"
-# }
-#
-# ### Profil user (butuh token dari respons login)
-# @token = isi-token-di-sini
-# GET {{baseUrl}}/auth/me
-# Authorization: Bearer {{token}}
-# Accept: application/json
+### Login (token otomatis dipakai request di bawah)
+# @name loginRequest
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "login": "{{login}}",
+  "password": "{{password}}"
+}
+
+### Variabel token & ID supplier
+@token = {{loginRequest.response.body.data.token}}
+@supplierId = 1
+
+### Profil user aktif
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### List supplier (search & status opsional)
+GET {{baseUrl}}/suppliers?per_page=10&page=1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Detail supplier
+GET {{baseUrl}}/suppliers/{{supplierId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Create supplier (kode_supplier opsional, auto SUP-001 dst)
+POST {{baseUrl}}/suppliers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nama_supplier": "PT Sumber Pangan Jaya",
+  "kontak_person": "Budi Santoso",
+  "no_telepon": "081234567890",
+  "email": "budi@sumberpangan.co.id",
+  "alamat": "Jl. Industri Raya No. 12, Bekasi"
+}
+
+### Update supplier
+PUT {{baseUrl}}/suppliers/{{supplierId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nama_supplier": "PT Sumber Pangan Utama",
+  "kontak_person": "Budi Santoso",
+  "no_telepon": "081234567899",
+  "email": "budi@sumberpangan.co.id",
+  "alamat": "Jl. Industri Raya No. 12, Bekasi",
+  "status": "aktif"
+}
+
+### Ubah status supplier (aktif | nonaktif)
+PATCH {{baseUrl}}/suppliers/{{supplierId}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "aktif"
+}
+
+### Hapus supplier
+DELETE {{baseUrl}}/suppliers/{{supplierId}}
+Authorization: Bearer {{token}}
+Accept: application/json

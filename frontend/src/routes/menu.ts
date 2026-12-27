@@ -14,12 +14,19 @@ import type { AuthUser, UserRole } from '../features/auth/types'
 
 export type MenuGroup = 'Operasional' | 'Analitik' | 'Administrasi'
 
+export interface MenuChildItem {
+  path: string
+  label: string
+  roles: UserRole[]
+}
+
 export interface MenuItem {
   path: string
   label: string
   icon: ComponentType<IconProps>
   roles: UserRole[]
   group: MenuGroup
+  children?: MenuChildItem[]
 }
 
 export const MENU_GROUPS: MenuGroup[] = ['Operasional', 'Analitik', 'Administrasi']
@@ -59,10 +66,42 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     path: '/scm',
-    label: 'SCM & Supplier',
+    label: 'SCM',
     icon: IconScm,
     roles: ['Admin', 'Staff Gudang', 'Staff Pembelian', 'Manajer'],
     group: 'Operasional',
+    children: [
+      {
+        path: '/scm',
+        label: 'Ringkasan SCM',
+        roles: ['Admin', 'Staff Pembelian', 'Manajer'],
+      },
+      {
+        path: '/scm/suppliers',
+        label: 'Data Supplier',
+        roles: ['Admin', 'Staff Pembelian', 'Manajer'],
+      },
+      {
+        path: '/scm/orders',
+        label: 'Pengadaan Barang',
+        roles: ['Admin', 'Staff Pembelian', 'Manajer'],
+      },
+      {
+        path: '/scm/status',
+        label: 'Status Pesanan',
+        roles: ['Admin', 'Staff Pembelian', 'Manajer'],
+      },
+      {
+        path: '/scm/receiving',
+        label: 'Penerimaan Barang',
+        roles: ['Admin', 'Staff Gudang', 'Staff Pembelian', 'Manajer'],
+      },
+      {
+        path: '/scm/history',
+        label: 'Riwayat Pengadaan',
+        roles: ['Admin', 'Staff Pembelian', 'Manajer'],
+      },
+    ],
   },
   {
     path: '/pos',
@@ -96,7 +135,14 @@ export function hasRoleAccess(
 }
 
 export function getMenuForRole(roleName: string | null | undefined): MenuItem[] {
-  return MENU_ITEMS.filter((item) => hasRoleAccess(roleName, item.roles))
+  return MENU_ITEMS.filter((item) => hasRoleAccess(roleName, item.roles)).map((item) =>
+    item.children
+      ? {
+          ...item,
+          children: item.children.filter((child) => hasRoleAccess(roleName, child.roles)),
+        }
+      : item,
+  )
 }
 
 export function getMenuGroupsForRole(
@@ -111,7 +157,20 @@ export function getMenuGroupsForRole(
 }
 
 export function getMenuItemByPath(path: string): MenuItem | undefined {
-  return MENU_ITEMS.find((item) => item.path === path)
+  for (const item of MENU_ITEMS) {
+    if (item.path === path) return item
+    const child = item.children?.find((entry) => entry.path === path)
+    if (child) {
+      return {
+        ...item,
+        path: child.path,
+        label: child.label,
+        roles: child.roles,
+        children: undefined,
+      }
+    }
+  }
+  return undefined
 }
 
 export function getRolesForPath(path: string): UserRole[] {

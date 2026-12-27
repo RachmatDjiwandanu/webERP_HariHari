@@ -10,6 +10,7 @@ import { JualBeliPage } from '../features/jual-beli/JualBeliPage'
 import { LaporanPage } from '../features/laporan/LaporanPage'
 import { PosPage } from '../features/pos/PosPage'
 import { ScmPage } from '../features/scm/ScmPage'
+import { SuppliersPage } from '../features/scm/SuppliersPage'
 import { SidebarLayout } from '../layouts/SidebarLayout'
 import { ForbiddenPage } from './ForbiddenPage'
 import { getDefaultLandingPath, getRolesForPath } from './menu'
@@ -80,7 +81,47 @@ export function AppRoutes() {
             path="scm"
             element={
               <RoleRoute allow={getRolesForPath('/scm')}>
-                <ScmPage />
+                <ScmPage section="overview" />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="scm/suppliers"
+            element={
+              <RoleRoute allow={getRolesForPath('/scm/suppliers')}>
+                <SuppliersPage />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="scm/orders"
+            element={
+              <RoleRoute allow={getRolesForPath('/scm/orders')}>
+                <ScmPage section="orders" />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="scm/status"
+            element={
+              <RoleRoute allow={getRolesForPath('/scm/status')}>
+                <ScmPage section="status" />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="scm/receiving"
+            element={
+              <RoleRoute allow={getRolesForPath('/scm/receiving')}>
+                <ScmPage section="receiving" />
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="scm/history"
+            element={
+              <RoleRoute allow={getRolesForPath('/scm/history')}>
+                <ScmPage section="history" />
               </RoleRoute>
             }
           />
