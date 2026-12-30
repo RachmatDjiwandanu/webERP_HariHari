@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Modules\Inventory\Actions\RecordStockMutationAction;
+use App\Modules\Inventory\Contracts\InventoryContract;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(InventoryContract::class, RecordStockMutationAction::class);
     }
 
     /**

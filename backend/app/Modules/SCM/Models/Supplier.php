@@ -4,8 +4,11 @@ namespace App\Modules\SCM\Models;
 
 use App\Modules\Inventory\Models\Item;
 use App\Shared\Enums\ActiveStatus;
+use Database\Factories\SupplierFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -19,8 +22,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'alamat',
     'status',
 ])]
+#[UseFactory(SupplierFactory::class)]
 class Supplier extends Model
 {
+    /** @use HasFactory<SupplierFactory> */
+    use HasFactory;
+
     /**
      * @return array<string, string>
      */

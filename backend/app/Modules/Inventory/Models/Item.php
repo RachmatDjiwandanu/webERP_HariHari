@@ -5,8 +5,11 @@ namespace App\Modules\Inventory\Models;
 use App\Modules\Sales\Models\SaleDetail;
 use App\Modules\SCM\Models\OrderDetail;
 use App\Modules\SCM\Models\Supplier;
+use Database\Factories\ItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,8 +27,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'stok_sekarang',
     'stok_minimum',
 ])]
+#[UseFactory(ItemFactory::class)]
 class Item extends Model
 {
+    /** @use HasFactory<ItemFactory> */
+    use HasFactory;
+
     /**
      * @return array<string, string>
      */

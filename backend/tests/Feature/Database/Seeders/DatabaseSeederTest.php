@@ -21,6 +21,7 @@ class DatabaseSeederTest extends TestCase
         $this->assertDatabaseCount('roles', 5);
         $this->assertDatabaseCount('users', 5);
         $this->assertDatabaseCount('categories', 6);
+        $this->assertDatabaseCount('suppliers', 3);
 
         $this->assertDatabaseHas('roles', ['id_role' => 1, 'nama_role' => 'Admin']);
         $this->assertDatabaseHas('roles', ['id_role' => 2, 'nama_role' => 'Kasir']);
@@ -84,6 +85,7 @@ class DatabaseSeederTest extends TestCase
         $this->assertDatabaseCount('roles', 5);
         $this->assertDatabaseCount('users', 5);
         $this->assertDatabaseCount('categories', 6);
+        $this->assertDatabaseCount('suppliers', 3);
         $this->assertSame(5, Role::query()->count());
     }
 }

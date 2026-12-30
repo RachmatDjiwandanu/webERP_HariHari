@@ -3,8 +3,11 @@
 namespace App\Modules\Inventory\Models;
 
 use App\Shared\Enums\MutationType;
+use Database\Factories\StockMutationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -19,8 +22,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'tanggal_mutasi',
     'keterangan',
 ])]
+#[UseFactory(StockMutationFactory::class)]
 class StockMutation extends Model
 {
+    /** @use HasFactory<StockMutationFactory> */
+    use HasFactory;
+
     public $timestamps = false;
 
     /**

@@ -2,6 +2,10 @@
 
 use App\Modules\Auth\Http\Controllers\AuthController;
 use App\Modules\Auth\Http\Controllers\UserController;
+use App\Modules\Inventory\Http\Controllers\CategoryController;
+use App\Modules\Inventory\Http\Controllers\ItemController;
+use App\Modules\Inventory\Http\Controllers\StockMutationController;
+use App\Modules\Inventory\Http\Controllers\SupplierOptionController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +27,33 @@ Route::prefix('v1')->group(function (): void {
         Route::middleware('role:Admin')->group(function (): void {
             Route::get('/users', [UserController::class, 'index']);
             Route::patch('/users/{user}/status', [UserController::class, 'updateStatus']);
+        });
+
+        Route::middleware('role:Admin,Staff Gudang,Staff Pembelian,Manajer')->group(function (): void {
+            Route::get('/categories', [CategoryController::class, 'index']);
+
+            Route::get('/items', [ItemController::class, 'index']);
+            Route::get('/items/summary', [ItemController::class, 'summary']);
+            Route::get('/items/low-stock', [ItemController::class, 'lowStock']);
+            Route::get('/items/barcode/{kodeBarcode}', [ItemController::class, 'showByBarcode']);
+            Route::get('/items/{item}', [ItemController::class, 'show'])->whereNumber('item');
+
+            Route::get('/suppliers/options', [SupplierOptionController::class, 'index']);
+
+            Route::get('/stock-mutations', [StockMutationController::class, 'index']);
+            Route::get('/stock-mutations/summary', [StockMutationController::class, 'summary']);
+        });
+
+        Route::middleware('role:Admin,Staff Gudang')->group(function (): void {
+            Route::post('/categories', [CategoryController::class, 'store']);
+            Route::put('/categories/{category}', [CategoryController::class, 'update'])->whereNumber('category');
+            Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->whereNumber('category');
+
+            Route::post('/items', [ItemController::class, 'store']);
+            Route::put('/items/{item}', [ItemController::class, 'update'])->whereNumber('item');
+            Route::delete('/items/{item}', [ItemController::class, 'destroy'])->whereNumber('item');
+
+            Route::post('/stock-mutations', [StockMutationController::class, 'store']);
         });
     });
 });
