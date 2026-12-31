@@ -6,6 +6,9 @@ use App\Modules\Inventory\Http\Controllers\CategoryController;
 use App\Modules\Inventory\Http\Controllers\ItemController;
 use App\Modules\Inventory\Http\Controllers\StockMutationController;
 use App\Modules\Inventory\Http\Controllers\SupplierOptionController;
+use App\Modules\Reporting\Http\Controllers\DashboardController;
+use App\Modules\Reporting\Http\Controllers\ReportController;
+use App\Modules\Reporting\Http\Controllers\ReportExportController;
 use App\Modules\SCM\Http\Controllers\SupplierController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
@@ -68,5 +71,33 @@ Route::prefix('v1')->group(function (): void {
             Route::patch('/suppliers/{supplier}/status', [SupplierController::class, 'updateStatus']);
             Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy']);
         });
+
+        Route::middleware('role:Admin,Staff Gudang,Staff Pembelian,Manajer')->group(function (): void {
+            Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
+        });
+
+        Route::middleware('role:Admin,Manajer')->group(function (): void {
+            Route::get('/reports/overview', [ReportController::class, 'overview']);
+            Route::get('/reports/sales', [ReportController::class, 'sales']);
+            Route::get('/reports/best-sellers', [ReportController::class, 'bestSellers']);
+            Route::get('/reports/customers', [ReportController::class, 'customers']);
+            Route::get('/reports/promotions', [ReportController::class, 'promotions']);
+        });
+
+        Route::middleware('role:Admin,Staff Gudang,Manajer')->group(function (): void {
+            Route::get('/reports/inventory', [ReportController::class, 'inventory']);
+            Route::get('/reports/stock-mutations', [ReportController::class, 'stockMutations']);
+        });
+
+        Route::middleware('role:Admin,Staff Pembelian,Manajer')->group(function (): void {
+            Route::get('/reports/purchases', [ReportController::class, 'purchases']);
+        });
+
+        Route::get('/reports/{jenis}/export', ReportExportController::class)
+            ->middleware(['role:Admin,Staff Gudang,Staff Pembelian,Manajer', 'throttle:reports-export'])
+            ->whereIn('jenis', [
+                'sales', 'purchases', 'inventory', 'stock-mutations',
+                'best-sellers', 'customers', 'promotions',
+            ]);
     });
 });

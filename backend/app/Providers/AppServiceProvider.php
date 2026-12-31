@@ -38,5 +38,17 @@ class AppServiceProvider extends ServiceProvider
                     ], 429, $headers);
                 });
         });
+
+        RateLimiter::for('reports-export', function (Request $request): Limit {
+            $identifier = $request->user('sanctum')?->getAuthIdentifier() ?? $request->ip();
+
+            return Limit::perMinute(60)
+                ->by('reports-export|'.$identifier)
+                ->response(function (Request $request, array $headers): JsonResponse {
+                    return response()->json([
+                        'message' => 'Batas ekspor laporan tercapai. Silakan coba lagi dalam beberapa saat.',
+                    ], 429, $headers);
+                });
+        });
     }
 }
