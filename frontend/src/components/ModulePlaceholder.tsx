@@ -2,7 +2,7 @@ import { Badge } from './ui/Badge'
 import { Card } from './ui/Card'
 import { IconCheck } from './ui/icons'
 import { PageHeader } from './ui/PageHeader'
-import { MENU_ITEMS } from '../routes/menu'
+import { getMenuItemByPath } from '../routes/menu'
 
 interface ModulePlaceholderProps {
   path: string
@@ -12,7 +12,7 @@ interface ModulePlaceholderProps {
 }
 
 export function ModulePlaceholder({ path, phase, description, features }: ModulePlaceholderProps) {
-  const menuItem = MENU_ITEMS.find((item) => item.path === path)
+  const menuItem = getMenuItemByPath(path)
   const title = menuItem?.label ?? 'Halaman'
   const Icon = menuItem?.icon
 

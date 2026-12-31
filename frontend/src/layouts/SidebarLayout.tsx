@@ -7,7 +7,7 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Spinner } from '../components/ui/Spinner'
 import {
   IconAlert,
@@ -42,8 +42,23 @@ function SidebarContent({
   onSignOut,
   signingOut,
 }: SidebarContentProps) {
-  const menuItems = getMenuForRole(user.role.nama_role)
+  const { pathname } = useLocation()
+  const menuItems = useMemo(() => getMenuForRole(user.role.nama_role), [user.role.nama_role])
   const homePath = getDefaultLandingPath(user)
+
+  const [expandedMenus, setExpandedMenus] = useState<Record<string, boolean>>({})
+
+  function isMenuExpanded(path: string, isParentActive: boolean): boolean {
+    if (path in expandedMenus) return expandedMenus[path]
+    return isParentActive
+  }
+
+  function toggleMenu(path: string, isParentActive: boolean) {
+    setExpandedMenus((prev) => {
+      const current = path in prev ? prev[path] : isParentActive
+      return { ...prev, [path]: !current }
+    })
+  }
 
   return (
     <>
@@ -76,6 +91,84 @@ function SidebarContent({
           {menuItems.map((item, index) => {
             const Icon = item.icon
             const showSectionDivider = item.group === 'Administrasi' && index > 0
+            const hasChildren = Boolean(item.children && item.children.length > 0)
+
+            if (hasChildren && item.children) {
+              const isParentActive =
+                pathname === item.path || pathname.startsWith(`${item.path}/`)
+              const isExpanded = isMenuExpanded(item.path, isParentActive)
+              const submenuId = `submenu-${item.path.replace(/\W+/g, '')}`
+
+              return (
+                <Fragment key={item.path}>
+                  {showSectionDivider && (
+                    <div className="my-1.5 h-px bg-slate-border" aria-hidden="true" />
+                  )}
+                  <div className="flex flex-col gap-0.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleMenu(item.path, isParentActive)}
+                      aria-expanded={isExpanded}
+                      aria-controls={submenuId}
+                      className={cn(
+                        'group flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-left transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none',
+                        isParentActive
+                          ? 'bg-blue-tint text-accent-blue'
+                          : 'text-slate-muted hover:bg-light-surface-container hover:text-deep-navy',
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          'text-title-md',
+                          isParentActive
+                            ? 'text-accent-blue'
+                            : 'text-slate-muted group-hover:text-deep-navy',
+                        )}
+                        filled={isParentActive}
+                      />
+                      <span className="min-w-0 flex-1 truncate font-label text-label-lg">
+                        {item.label}
+                      </span>
+                      <IconChevronDown
+                        className={cn(
+                          'text-title-sm transition-transform duration-150',
+                          isParentActive
+                            ? 'text-accent-blue'
+                            : 'text-slate-muted group-hover:text-deep-navy',
+                          isExpanded && 'rotate-180',
+                        )}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <div
+                        id={submenuId}
+                        className="mt-0.5 ml-5 flex flex-col gap-0.5 border-l border-slate-border pl-2.5"
+                      >
+                        {item.children.map((child) => (
+                          <NavLink
+                            key={child.path}
+                            to={child.path}
+                            end
+                            onClick={onNavigate}
+                            className={({ isActive }) =>
+                              cn(
+                                'rounded-sm px-2.5 py-2 font-label text-label-md transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:outline-none',
+                                isActive
+                                  ? 'bg-blue-tint text-accent-blue'
+                                  : 'text-slate-muted hover:bg-light-surface-container hover:text-deep-navy',
+                              )
+                            }
+                          >
+                            <span className="truncate">{child.label}</span>
+                          </NavLink>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </Fragment>
+              )
+            }
 
             return (
               <Fragment key={item.path}>
@@ -168,12 +261,27 @@ export function SidebarLayout() {
   const searchRef = useRef<HTMLDivElement>(null)
 
   const menuItems = useMemo(() => getMenuForRole(user?.role.nama_role), [user?.role.nama_role])
+  const searchableMenuItems = useMemo(
+    () =>
+      menuItems.flatMap((item) => {
+        if (!item.children?.length) return [item]
+        const childEntries = item.children.map((child) => ({
+          path: child.path,
+          label: `${item.label} — ${child.label}`,
+          icon: item.icon,
+          roles: child.roles,
+          group: item.group,
+        }))
+        return childEntries
+      }),
+    [menuItems],
+  )
   const trimmedQuery = searchQuery.trim()
   const searchResults = useMemo(() => {
     if (!trimmedQuery) return []
     const query = trimmedQuery.toLowerCase()
-    return menuItems.filter((item) => item.label.toLowerCase().includes(query))
-  }, [menuItems, trimmedQuery])
+    return searchableMenuItems.filter((item) => item.label.toLowerCase().includes(query))
+  }, [searchableMenuItems, trimmedQuery])
 
   useEffect(() => {
     if (!mobileOpen) return

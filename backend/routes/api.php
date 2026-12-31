@@ -6,6 +6,7 @@ use App\Modules\Inventory\Http\Controllers\CategoryController;
 use App\Modules\Inventory\Http\Controllers\ItemController;
 use App\Modules\Inventory\Http\Controllers\StockMutationController;
 use App\Modules\Inventory\Http\Controllers\SupplierOptionController;
+use App\Modules\SCM\Http\Controllers\SupplierController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -54,6 +55,18 @@ Route::prefix('v1')->group(function (): void {
             Route::delete('/items/{item}', [ItemController::class, 'destroy'])->whereNumber('item');
 
             Route::post('/stock-mutations', [StockMutationController::class, 'store']);
+        });
+
+        Route::middleware('role:Admin,Staff Pembelian,Manajer')->group(function (): void {
+            Route::get('/suppliers', [SupplierController::class, 'index']);
+            Route::get('/suppliers/{supplier}', [SupplierController::class, 'show']);
+        });
+
+        Route::middleware('role:Admin,Staff Pembelian')->group(function (): void {
+            Route::post('/suppliers', [SupplierController::class, 'store']);
+            Route::put('/suppliers/{supplier}', [SupplierController::class, 'update']);
+            Route::patch('/suppliers/{supplier}/status', [SupplierController::class, 'updateStatus']);
+            Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy']);
         });
     });
 });
